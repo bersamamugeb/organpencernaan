@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perjalanan Si Nasi di Sistem Pencernaan — MPI IPAS Kelas 5</title>
+<meta name="description" content="Media Pembelajaran Interaktif IPAS Kelas 5 SD: Sistem Pencernaan Manusia bersama Si Nasi.">
+<meta name="theme-color" content="#fb8500">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍚</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2b2d42;overflow:hidden;font-family:Poppins,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1200px;transform-origin:0 0;overflow:hidden;background:#fff8ec;border-radius:0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s;transform:translateX(60px)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.slide.left{transform:translateX(-60px)}
+.slide>.bg{position:absolute;inset:0;width:100%;height:100%}
+.el{position:absolute}
+.el img{width:100%;height:100%;display:block}
+.hot{background:transparent;border:0;cursor:pointer;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.hot:hover{box-shadow:0 0 0 6px rgba(255,255,255,.55)}
+.hot:active{transform:scale(.96)}
+.hot:focus-visible{outline:5px solid #ffd166;outline-offset:4px}
+.tile:hover{box-shadow:0 0 0 7px rgba(255,255,255,.7)}
+.snd{border-radius:50%;border:4px solid #2b2d42;background:#2b2d42;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.snd:hover{transform:scale(1.08)}
+.snd svg{width:46%;height:46%}
+.snd.playing{background:#ef476f;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,71,111,.6)}50%{box-shadow:0 0 0 18px rgba(239,71,111,0)}}
+.vid iframe{width:100%;height:100%;border:0;border-radius:20px;background:#000}
+.ytlink{position:absolute;left:1420px;top:985px;font-size:24px;font-weight:700;color:#3a86ff;text-decoration:none;background:#fff;border:3px solid #2b2d42;border-radius:999px;padding:4px 18px}
+/* quiz */
+.quiz{display:flex;flex-direction:column;padding:10px 20px;color:#2b2d42}
+.quiz .ctx{font-size:24px;font-weight:700;color:#8338ec;margin-bottom:8px}
+.quiz .qt{font-size:35px;line-height:1.38;font-weight:600;margin-bottom:22px}
+.quiz .qt b{font-weight:800;color:#ef476f}
+.opt{display:flex;align-items:center;gap:20px;width:100%;text-align:left;font:inherit;font-size:30px;line-height:1.3;font-weight:600;padding:16px 22px;margin-bottom:14px;border:4px solid #2b2d42;border-radius:24px;background:#fff;cursor:pointer;box-shadow:0 6px 0 #2b2d42;transition:transform .1s,background .15s;color:#2b2d42}
+.opt:hover{background:#f3eeff}
+.opt .lt{flex:0 0 auto;width:58px;height:58px;border-radius:16px;border:3px solid #2b2d42;display:flex;align-items:center;justify-content:center;font-weight:800;background:#ffd166}
+.opt.multi .lt{border-radius:12px;background:#fff}
+.opt.sel{background:#e9dcff}.opt.sel .lt{background:#8338ec;color:#fff}
+.opt.ok{background:#d8f3dc;border-color:#2d6a4f}.opt.ok .lt{background:#06a77d;color:#fff}
+.opt.no{background:#ffe0e6;border-color:#9d0208}.opt.no .lt{background:#ef476f;color:#fff}
+.opt.show{outline:5px dashed #06a77d;outline-offset:3px}
+.opt[disabled]{cursor:default}
+.fb{font-size:22px;font-weight:600;margin:-6px 0 12px 80px;line-height:1.35}
+.fb.good{color:#2d6a4f}.fb.bad{color:#9d0208}
+.qbar{display:flex;gap:18px;align-items:center;margin-top:auto;padding-top:8px}
+.qb{font:inherit;font-size:28px;font-weight:800;color:#fff;border:4px solid #2b2d42;border-radius:999px;padding:12px 34px;cursor:pointer;box-shadow:0 6px 0 #2b2d42}
+.qb:active{transform:translateY(3px);box-shadow:0 3px 0 #2b2d42}
+.qb.chk{background:#8338ec}.qb.retry{background:#f77f00}.qb.sol{background:#06a77d}
+.qb[hidden]{display:none}
+.res{font-size:28px;font-weight:800;margin-left:auto}
+.res.good{color:#06a77d}.res.bad{color:#ef476f}
+/* top-right tools */
+#fs{position:absolute;left:1414px;top:1068px;width:92px;height:86px;border-radius:24px;border:4px solid #2b2d42;background:#fff;font-size:40px;cursor:pointer;box-shadow:0 6px 0 #2b2d42;z-index:5;display:flex;align-items:center;justify-content:center}
+#fs[hidden]{display:none}
+#score{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(43,45,66,.55);display:none;align-items:center;justify-content:center;z-index:20}
+#score.on{display:flex}
+#score .box{background:#fff;border:6px solid #2b2d42;border-radius:48px;padding:56px 80px;text-align:center;box-shadow:0 16px 0 #2b2d42;max-width:1100px}
+#score h2{font-size:64px;color:#8338ec}
+#score p{font-size:36px;margin:18px 0 34px;font-weight:600}
+#score .big{font-size:120px;font-weight:800;color:#f77f00;line-height:1}
+#load{position:fixed;inset:0;background:#ffb703;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-weight:800;font-size:28px;color:#2b2d42;z-index:50;transition:opacity .5s}
+#load .bar{width:300px;height:22px;border:4px solid #2b2d42;border-radius:99px;overflow:hidden;background:#fff}
+#load .bar i{display:block;height:100%;width:0;background:#ef476f;transition:width .2s}
+#rot{display:none}
+@media (orientation:portrait) and (max-width:700px){#rot{display:block;position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:15px;font-weight:600;z-index:30}}
+</style>
+</head>
+<body>
+<div id="load"><div style="font-size:64px">🍚</div><div>Menyiapkan petualangan Si Nasi…</div><div class="bar"><i></i></div></div>
+<div id="wrap"><div id="stage">
+  <button id="fs" title="Layar penuh" aria-label="Layar penuh">⛶</button>
+  <div id="score"><div class="box"><h2>Hasil Kuis</h2><div class="big" id="sc"></div><p id="scmsg"></p><button class="qb chk" id="scok">Lanjut ke Referensi</button></div></div>
+</div></div>
+<div id="rot">Putar HP ke posisi mendatar agar tampilan lebih besar 📱↔️</div>
+<audio id="music" src="assets/audio/musik-latar.mp3" loop preload="auto"></audio>
+<script>
+const SLIDES=[[{"k": "goto", "b": [96, 820, 460, 132], "t": 2, "title": "Mulai"}, {"k": "image", "b": [1170, 250, 640, 700], "src": "anim-cover.gif", "alt": "Si Nasi melambaikan tangan"}, {"k": "audio", "b": [594, 838, 96, 96], "src": "musik-latar", "music": true}], [{"k": "goto", "b": [700, 220, 570, 250], "t": 3, "title": "Panduan"}, {"k": "goto", "b": [1295, 220, 570, 250], "t": 4, "title": "Tujuan"}, {"k": "goto", "b": [700, 502, 570, 250], "t": 5, "title": "Materi"}, {"k": "goto", "b": [1295, 502, 570, 250], "t": 14, "title": "Video"}, {"k": "goto", "b": [700, 784, 570, 250], "t": 16, "title": "Kuis"}, {"k": "goto", "b": [1295, 784, 570, 250], "t": 21, "title": "Referensi"}, {"k": "image", "b": [86, 300, 520, 640], "src": "anim-menu.gif", "alt": "Si Nasi menyapa"}, {"k": "audio", "b": [1774, 56, 88, 88], "src": "musik-latar", "music": true}], [{"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 2, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 4, "title": "Selanjutnya"}, {"k": "goto", "b": [790, 1062, 340, 96], "t": 2, "title": "Selesai"}], [{"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 3, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 5, "title": "Selanjutnya"}, {"k": "goto", "b": [790, 1062, 340, 96], "t": 2, "title": "Selesai"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-peta.gif", "alt": "Kenalan dengan Sistem Pencernaan"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 4, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 6, "title": "Selanjutnya"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-mulut.gif", "alt": "1. Mulut"}, {"k": "audio", "b": [1090, 944, 96, 96], "src": "sfx-mulut", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 5, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 7, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-kerongkongan.gif", "alt": "2. Kerongkongan"}, {"k": "audio", "b": [1090, 944, 96, 96], "src": "sfx-kerongkongan", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 6, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 8, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-lambung.gif", "alt": "3. Lambung"}, {"k": "audio", "b": [1090, 944, 96, 96], "src": "sfx-lambung", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 7, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 9, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-usushalus.gif", "alt": "4. Usus Halus"}, {"k": "audio", "b": [1090, 944, 96, 96], "src": "sfx-usus-halus", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 8, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 10, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-pembantu.gif", "alt": "5. Organ Pembantu"}, {"k": "audio", "b": [1090, 944, 96, 96], "src": "sfx-pembantu", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 9, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 11, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1100, 272, 760, 634], "src": "anim-ususbesar.gif", "alt": "6. Usus Besar & Anus"}, {"k": "audio", "b": [1090, 944, 96, 96], "src": "sfx-usus-besar", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 10, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 12, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 11, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 13, "title": "Selanjutnya"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1678, 178, 196, 56], "t": 13, "title": "Rangkuman"}], [{"k": "image", "b": [1530, 640, 326, 376], "src": "anim-yay.gif", "alt": "Si Nasi bersorak"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 12, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 14, "title": "Selanjutnya"}, {"k": "goto", "b": [790, 1062, 340, 96], "t": 2, "title": "Selesai"}, {"k": "goto", "b": [46, 178, 196, 56], "t": 5, "title": "Kenalan"}, {"k": "goto", "b": [250, 178, 196, 56], "t": 6, "title": "Mulut"}, {"k": "goto", "b": [454, 178, 196, 56], "t": 7, "title": "Kerongkongan"}, {"k": "goto", "b": [658, 178, 196, 56], "t": 8, "title": "Lambung"}, {"k": "goto", "b": [862, 178, 196, 56], "t": 9, "title": "Usus Halus"}, {"k": "goto", "b": [1066, 178, 196, 56], "t": 10, "title": "Pembantu"}, {"k": "goto", "b": [1270, 178, 196, 56], "t": 11, "title": "Usus Besar"}, {"k": "goto", "b": [1474, 178, 196, 56], "t": 12, "title": "Ayo Jaga"}, {"k": "audio", "b": [1786, 626, 70, 70], "src": "sfx-hore", "music": false}], [{"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 13, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 15, "title": "Selanjutnya"}, {"k": "video", "b": [316, 206, 1288, 724], "id": "KUBTDGQpaEc", "title": "Video 1: Organ Pencernaan Manusia"}], [{"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 14, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 16, "title": "Selanjutnya"}, {"k": "goto", "b": [790, 1062, 340, 96], "t": 2, "title": "Selesai"}, {"k": "video", "b": [316, 206, 1288, 724], "id": "1sPDTUWNXtY", "title": "Video 2: Animasi Kartun Pencernaan"}], [{"k": "image", "b": [1522, 330, 342, 504], "src": "anim-quiz.gif", "alt": "Si Nasi berpikir"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 15, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 17, "title": "Selanjutnya"}, {"k": "quiz", "b": [80, 215, 1380, 800], "type": "pg", "ctx": "Sosial Budaya", "q": "Saat Lebaran, keluarga Dina makan ketupat dan opor ayam bersama. Nenek berpesan, “Kunyah ketupatnya sampai halus, ya, Nak!” Organ yang dibantu oleh pesan Nenek adalah ....", "opts": [{"t": "mulut, karena gigi menghaluskan makanan dan air liur melunakkannya", "c": true, "f": "Benar! Di mulut, gigi menghaluskan makanan dan air liur melunakkannya sehingga lebih mudah ditelan dan dicerna."}, {"t": "kerongkongan, karena kerongkongan mencerna makanan", "c": false, "f": "Belum tepat. Kerongkongan hanya menyalurkan makanan, tidak mencerna."}, {"t": "usus besar, karena usus besar menyerap sari makanan", "c": false, "f": "Belum tepat. Usus besar menyerap air, bukan sari makanan."}, {"t": "anus, karena anus mengeluarkan sisa makanan", "c": false, "f": "Belum tepat. Pesan Nenek berkaitan dengan mengunyah, yaitu kerja mulut."}]}], [{"k": "image", "b": [1522, 330, 342, 504], "src": "anim-quiz.gif", "alt": "Si Nasi berpikir"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 16, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 18, "title": "Selanjutnya"}, {"k": "quiz", "b": [80, 215, 1380, 800], "type": "pgk", "ctx": "Personal", "q": "Sudah tiga hari Raka sulit buang air besar dan perutnya terasa tidak nyaman. Raka jarang makan sayur dan jarang minum air putih. Pilih <b>DUA</b> kebiasaan yang tepat untuk membantu Raka!", "opts": [{"t": "Makan sayur dan buah setiap hari", "c": true, "f": "Tepat! Serat dari sayur dan buah membantu feses menjadi lunak."}, {"t": "Minum air putih yang cukup", "c": true, "f": "Tepat! Air membantu feses tidak keras sehingga mudah dikeluarkan."}, {"t": "Menahan buang air besar saat sedang asyik bermain", "c": false, "f": "Belum tepat. Menahan buang air besar justru membuat feses makin keras."}]}], [{"k": "image", "b": [1522, 330, 342, 504], "src": "anim-quiz.gif", "alt": "Si Nasi berpikir"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 17, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 19, "title": "Selanjutnya"}, {"k": "quiz", "b": [80, 215, 1380, 800], "type": "pg", "ctx": "Saintifik", "q": "Dalam percobaan di kelas, Sinta mengunyah sesuap nasi putih tanpa lauk selama ± 1 menit tanpa menelannya. Lama-kelamaan nasi itu terasa manis. Penyebabnya adalah ....", "opts": [{"t": "air liur mengandung enzim yang mengubah zat tepung menjadi gula", "c": true, "f": "Benar! Enzim di air liur mengubah zat tepung (karbohidrat) pada nasi menjadi gula."}, {"t": "gigi geraham menambahkan rasa manis pada nasi", "c": false, "f": "Belum tepat. Gigi hanya menghaluskan makanan secara mekanik."}, {"t": "asam lambung sudah naik ke mulut", "c": false, "f": "Belum tepat. Asam lambung bekerja di dalam lambung, bukan di mulut."}, {"t": "lidah menyerap sari makanan dari nasi", "c": false, "f": "Belum tepat. Sari makanan diserap di usus halus."}]}], [{"k": "image", "b": [1522, 330, 342, 504], "src": "anim-quiz.gif", "alt": "Si Nasi berpikir"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 18, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 20, "title": "Selanjutnya"}, {"k": "quiz", "b": [80, 215, 1380, 800], "type": "pgk", "ctx": "Saintifik", "q": "Bu Guru menunjukkan model usus halus. Dinding bagian dalamnya penuh tonjolan kecil seperti jari yang disebut jonjot usus (vili). Pilih <b>DUA</b> pernyataan yang benar tentang usus halus!", "opts": [{"t": "Jonjot usus memperluas permukaan sehingga sari makanan lebih banyak terserap", "c": true, "f": "Tepat! Banyaknya jonjot membuat permukaan penyerapan menjadi sangat luas."}, {"t": "Sari makanan yang diserap usus halus diedarkan oleh darah ke seluruh tubuh", "c": true, "f": "Tepat! Sari makanan masuk ke pembuluh darah lalu diedarkan ke seluruh tubuh."}, {"t": "Tugas utama usus halus adalah menyerap air dan membentuk feses", "c": false, "f": "Belum tepat. Menyerap air dan membentuk feses adalah tugas usus besar."}]}], [{"k": "image", "b": [1522, 330, 342, 504], "src": "anim-quiz.gif", "alt": "Si Nasi berpikir"}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 19, "title": "Sebelumnya"}, {"k": "goto", "b": [1534, 1062, 340, 96], "t": 21, "title": "Selanjutnya"}, {"k": "goto", "b": [790, 1062, 340, 96], "t": 2, "title": "Selesai"}, {"k": "quiz", "b": [80, 215, 1380, 800], "type": "pg", "ctx": "Sosial Budaya", "q": "Saat bulan Ramadan, umat Islam berpuasa dari subuh sampai magrib. Ustaz menyarankan berbuka dengan kurma dan air putih terlebih dahulu, bukan langsung makan banyak makanan pedas. Saran ini terutama menjaga kesehatan organ ....", "opts": [{"t": "lambung, karena makan berlebihan dan pedas saat perut kosong dapat membuat lambung perih", "c": true, "f": "Benar! Lambung yang lama kosong lebih mudah terganggu bila langsung diisi makanan pedas dalam jumlah banyak."}, {"t": "kerongkongan, karena kerongkongan menghasilkan asam", "c": false, "f": "Belum tepat. Asam dihasilkan oleh lambung, bukan kerongkongan."}, {"t": "usus besar, karena usus besar mengaduk makanan", "c": false, "f": "Belum tepat. Yang mengaduk makanan adalah lambung."}, {"t": "hati, karena hati menyimpan kurma", "c": false, "f": "Belum tepat. Hati menghasilkan empedu, tidak menyimpan makanan dari luar."}]}], [{"k": "image", "b": [1392, 250, 462, 533], "src": "anim-yay.gif", "alt": "Si Nasi bersorak"}, {"k": "audio", "b": [1478, 820, 96, 96], "src": "sfx-hore", "music": false}, {"k": "goto", "b": [1640, 46, 234, 96], "t": 2, "title": "Menu"}, {"k": "goto", "b": [46, 1062, 340, 96], "t": 20, "title": "Sebelumnya"}, {"k": "goto", "b": [790, 1062, 340, 96], "t": 2, "title": "Selesai"}]];
+const stage=document.getElementById('stage');
+const music=document.getElementById('music'); music.volume=0.35;
+let cur=0, musicWanted=false, sfx=null, sfxBtn=null;
+const PLAY='<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const quizState={};
+const LET='ABCD';
+function px(b){return `left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`}
+function build(){
+  SLIDES.forEach((els,i)=>{
+    const s=document.createElement('section'); s.className='slide'; s.dataset.n=i+1;
+    s.innerHTML=`<img class="bg" src="assets/img/slide-${String(i+1).padStart(2,'0')}.jpg" alt="">`;
+    const order={image:0,video:1,quiz:1,audio:2,goto:3};
+    els.slice().sort((a,b)=>order[a.k]-order[b.k]).forEach(e=>{
+      let d;
+      if(e.k==='image'){d=document.createElement('div');d.className='el';d.innerHTML=`<img src="assets/img/${e.src}" alt="${e.alt}">`}
+      else if(e.k==='goto'){d=document.createElement('button');d.className='el hot'+(e.b[3]>200?' tile':'');d.title=e.title;d.setAttribute('aria-label',e.title);
+        if(e.b[3]>200) d.style.borderRadius='40px';
+        d.onclick=()=>{ if(e.title==='Mulai') startMusic(); if(cur===19&&e.title==='Selesai'){showScore(1);return} go(e.t-1)} }
+      else if(e.k==='audio'){d=document.createElement('button');d.className='el snd';d.innerHTML=PLAY;d.setAttribute('aria-label',e.music?'Musik latar':'Efek suara');
+        if(e.music){d.dataset.music=1;d.onclick=()=>toggleMusic()} else d.onclick=()=>playSfx(e.src,d)}
+      else if(e.k==='video'){d=document.createElement('div');d.className='el vid';d.dataset.yt=e.id;
+        const a=document.createElement('a');a.className='ytlink';a.href='https://www.youtube.com/watch?v='+e.id;a.target='_blank';a.rel='noopener';a.textContent='Buka di YouTube ↗';s.appendChild(a)}
+      else if(e.k==='quiz'){d=document.createElement('div');d.className='el quiz';buildQuiz(d,e,i)}
+      d.style.cssText+=';'+px(e.b); s.appendChild(d);
+    });
+    stage.insertBefore(s,document.getElementById('fs'));
+  });
+}
+function buildQuiz(d,e,i){
+  const multi=e.type==='pgk'; quizState[i]={done:false,correct:false};
+  d.innerHTML=`<div class="qt">${e.q}</div><div class="opts"></div>
+   <div class="qbar"><button class="qb chk">Periksa</button><button class="qb retry" hidden>Coba lagi</button><button class="qb sol" hidden>Lihat jawaban</button><div class="res"></div></div>`;
+  const box=d.querySelector('.opts');
+  e.opts.forEach((o,j)=>{const b=document.createElement('button');b.className='opt'+(multi?' multi':'');
+    b.innerHTML=`<span class="lt">${multi?'':LET[j]}</span><span>${o.t}</span>`;
+    b.onclick=()=>{ if(quizState[i].done) return;
+      if(!multi) box.querySelectorAll('.opt').forEach(x=>{ if(x!==b) x.classList.remove('sel')});
+      b.classList.toggle('sel'); if(multi) b.querySelector('.lt').textContent=b.classList.contains('sel')?'✓':'';};
+    box.appendChild(b)});
+  const [chk,retry,sol]=d.querySelectorAll('.qb'); const res=d.querySelector('.res');
+  chk.onclick=()=>{
+    const bs=[...box.querySelectorAll('.opt')]; const sel=bs.map(b=>b.classList.contains('sel'));
+    const need=multi?2:1; if(sel.filter(Boolean).length!==need){res.className='res bad';res.textContent=multi?'Pilih 2 jawaban dulu, ya!':'Pilih 1 jawaban dulu, ya!';return}
+    let ok=true; bs.forEach((b,j)=>{ if(sel[j]){ const good=e.opts[j].c; b.classList.add(good?'ok':'no'); if(!good) ok=false;
+        const f=document.createElement('div');f.className='fb '+(good?'good':'bad');f.textContent=e.opts[j].f;b.after(f)} b.disabled=true});
+    quizState[i]={done:true,correct:ok};
+    res.className='res '+(ok?'good':'bad'); res.textContent=ok?'🎉 Hebat, benar!':'Belum tepat, coba lagi!';
+    chk.hidden=true; retry.hidden=ok; sol.hidden=ok; tone(ok);
+  };
+  retry.onclick=()=>{box.querySelectorAll('.fb').forEach(f=>f.remove());box.querySelectorAll('.opt').forEach((b,j)=>{b.className='opt'+(multi?' multi':'');b.disabled=false;b.querySelector('.lt').textContent=multi?'':LET[j]});
+    quizState[i]={done:false,correct:false}; chk.hidden=false;retry.hidden=true;sol.hidden=true;res.textContent=''};
+  sol.onclick=()=>{box.querySelectorAll('.opt').forEach((b,j)=>{ if(e.opts[j].c) b.classList.add('show')}); sol.hidden=true};
+}
+let actx=null;
+function tone(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+  (ok?[523,659,784,1047]:[392,330]).forEach((f,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+k*.11);g.gain.linearRampToValueAtTime(ok?.25:.12,t+k*.11+.01);g.gain.exponentialRampToValueAtTime(.001,t+k*.11+.3);o.connect(g).connect(actx.destination);o.start(t+k*.11);o.stop(t+k*.11+.35)})}catch(e){}}
+function startMusic(){musicWanted=true; if(!onVideo()) music.play().catch(()=>{}); syncMusicBtns()}
+function toggleMusic(){musicWanted=!musicWanted; if(musicWanted&&!onVideo()) music.play().catch(()=>{}); else music.pause(); syncMusicBtns()}
+function syncMusicBtns(){document.querySelectorAll('[data-music]').forEach(b=>{b.innerHTML=musicWanted?PAUSE:PLAY;b.classList.toggle('playing',musicWanted)})}
+function onVideo(){return !!document.querySelector('.slide.on .vid')}
+function stopSfx(){if(sfx){sfx.pause();sfx=null} if(sfxBtn){sfxBtn.innerHTML=PLAY;sfxBtn.classList.remove('playing');sfxBtn=null}}
+function playSfx(src,btn){ const same=sfxBtn===btn; stopSfx(); if(same) return;
+  sfx=new Audio('assets/audio/'+src+'.mp3'); sfxBtn=btn; btn.innerHTML=PAUSE; btn.classList.add('playing');
+  music.volume=0.12; sfx.onended=()=>{stopSfx(); music.volume=0.35}; sfx.play().catch(()=>stopSfx())}
+function go(i){
+  if(i<0||i>=SLIDES.length) return;
+  if(i===20 && cur===19 && !document.getElementById('score').dataset.shown){ showScore(20); return }
+  stopSfx(); music.volume=0.35;
+  const ss=document.querySelectorAll('.slide'); const prev=ss[cur];
+  prev.classList.remove('on'); prev.classList.toggle('left',i>cur);
+  prev.querySelectorAll('.vid').forEach(v=>v.innerHTML='');
+  cur=i; const s=ss[cur]; s.classList.remove('left'); s.classList.add('on');
+  s.querySelectorAll('.vid').forEach(v=>v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?rel=0&modestbranding=1" title="Video YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`);
+  if(onVideo()) music.pause(); else if(musicWanted) music.play().catch(()=>{});
+  history.replaceState(null,'','#'+(cur+1));
+}
+let scoreTarget=20;
+function showScore(t){ scoreTarget=t; document.getElementById('scok').textContent=t===20?'Lanjut ke Referensi':'Kembali ke Menu';
+  const qs=Object.keys(quizState); const done=qs.filter(k=>quizState[k].done).length; const ok=qs.filter(k=>quizState[k].correct).length;
+  document.getElementById('sc').textContent=ok+' / '+qs.length;
+  document.getElementById('scmsg').textContent= done<qs.length? `Ada ${qs.length-done} soal yang belum kamu periksa. Kamu bisa kembali ke Kuis lewat Menu.` : ok===qs.length?'Luar biasa! Semua jawabanmu benar. 🎉':ok>=3?'Bagus! Pelajari lagi materi yang belum tepat, ya.':'Ayo baca lagi materinya, lalu coba kuisnya sekali lagi!';
+  const sc=document.getElementById('score'); sc.classList.add('on'); sc.dataset.shown=1; if(ok===qs.length) tone(true);
+}
+document.getElementById('scok').onclick=()=>{document.getElementById('score').classList.remove('on'); go(scoreTarget); delete document.getElementById('score').dataset.shown};
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1200); stage.style.transform=`scale(${s})`;
+  stage.style.left=((innerWidth-1920*s)/2)+'px'; stage.style.top=((innerHeight-1200*s)/2)+'px'}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1); if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1); if(e.key==='Home') go(1)});
+let tx=null,ty=null; stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){ go(cur+(dx<0?1:-1)) } tx=null},{passive:true});
+const fsb=document.getElementById('fs');
+fsb.onclick=()=>{const el=document.documentElement; if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)} else document.exitFullscreen()};
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)) fsb.hidden=true;
+build(); fit();
+const start=Math.max(0,Math.min(SLIDES.length-1,(parseInt(location.hash.slice(1))||1)-1));
+document.querySelectorAll('.slide')[start].classList.add('on'); cur=start;
+if(start) go(start);
+// preload
+const imgs=[...document.querySelectorAll('img')]; let n=0; const bar=document.querySelector('#load i');
+const done=()=>{n++; bar.style.width=(n/imgs.length*100)+'%'; if(n>=imgs.length) hideLoad()};
+function hideLoad(){const l=document.getElementById('load'); if(!l) return; l.style.opacity=0; setTimeout(()=>l.remove(),500)}
+imgs.forEach(im=>{ if(im.complete) done(); else {im.onload=done; im.onerror=done}});
+setTimeout(hideLoad,8000);
+</script>
+</body>
+</html>
